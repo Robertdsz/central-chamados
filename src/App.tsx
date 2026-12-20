@@ -34,6 +34,22 @@ export function App() {
     setTitle("");
     setDescription("");
   }
+  function handleUpdateStatus(
+    id: number | string,
+    newStatus: "aberto" | "em_atendimento" | "encerrado"
+  ) {
+    const updatedTickets = tickets.map((ticket) => {
+      if (ticket.id === id) {
+        return {
+          ...ticket,
+          status: newStatus,
+          closedAt: newStatus === "encerrado" ? new Date().toISOString() : null,
+        };
+      }
+      return ticket;
+    });
+    setTickets(updatedTickets);
+  }
 
   return (
     <main>
@@ -41,19 +57,19 @@ export function App() {
 
       <form onSubmit={handleCreateTicket}>
         <input type="text"
-        placeholder="Título do chamado"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        required
+          placeholder="Título do chamado"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          required
         />
         <input type="text"
-        placeholder="Descrição"
-        value={description}
-        onChange={(e) => setDescription(e.target.value)}
-        required
+          placeholder="Descrição"
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          required
         />
         <select value={priority}
-        onChange={(e) => setPriority(e.target.value as "baixa" | "media" | "alta")}
+          onChange={(e) => setPriority(e.target.value as "baixa" | "media" | "alta")}
         >
           <option value="baixa">Baixa</option>
           <option value="media">Média</option>
@@ -71,7 +87,10 @@ export function App() {
       </div>
       <div className="ticket-list">
         {filteredTickets.map((ticket) => (
-          <TicketCard key={ticket.id} ticket={ticket} />
+          <TicketCard key={ticket.id}
+            ticket={ticket}
+            onUpdateStatus={handleUpdateStatus}
+          />
         ))}
       </div>
     </main>
