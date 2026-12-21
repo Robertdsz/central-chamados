@@ -1,3 +1,4 @@
+import "./App.css";
 import { mockTickets } from "./data/mockTickets";
 import { TicketCard } from "./components/TicketCard";
 import { useState } from "react";

@@ -13,9 +13,9 @@ export function TicketCard({ ticket, onUpdateStatus }: TicketCardProps) {
         <article className="ticket-card">
             <h3>{ticket.title}</h3>
             <p>{ticket.description}</p>
-            <div>
-                <span>{ticket.status}</span>
-                <span>{ticket.priority}</span>
+            <div className="ticket-meta">
+                <span className={`badge st atus-${ticket.status}`}>{ticket.status.replace("_", " ")}</span>
+                <span className={`badge priority-${ticket.priority}`}>{ticket.priority}</span>
                 {ticket.status === "aberto" && (
                     <button onClick={() => onUpdateStatus(ticket.id, "em_atendimento")}>
                         Iniciar Atendimento
