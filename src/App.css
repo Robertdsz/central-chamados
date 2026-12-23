@@ -23,3 +23,42 @@ main {
   border: 1px solid #334155;
   margin: 10px 0;
 }
+
+.ticket-meta {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.badge {
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.status-aberto {
+  background-color: #517ae9;
+}
+
+.status-em_atendimento {
+  background-color: #8254ffda;
+}
+
+.status-encerrado {
+  background-color: #448537;
+}
+
+.priority-alta {
+  background-color: #ff4949;
+}
+
+.priority-media {
+  background-color: #ffaa49;
+}
+
+.priority-baixa {
+  background-color: #e4ff49;
+}
