@@ -86,3 +86,24 @@ form input, form select {
   margin-bottom: 20px;
 }
 
+button {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #1559c7;
+  color: #f8fafc;
+}
+
+.filters button {
+  background-color: #1b263b;
+}
+
+button:hover {
+  background-color: #1351b4;
+}
+
+.filters button:hover {
+ background-color: #25324b; 
+}
