@@ -62,3 +62,27 @@ main {
 .priority-baixa {
   background-color: #e4ff49;
 }
+
+form {
+  display: flex;
+  gap: 10px;
+  border-radius: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+form input, form select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #3d495a;
+  background-color: #272b31;
+  color: #f8fafc;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
